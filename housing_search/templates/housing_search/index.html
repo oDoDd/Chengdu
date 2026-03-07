@@ -84,7 +84,7 @@
     <div class="container">
         <h1>🏠 成都房价搜索</h1>
 
-        <form action="{% url 'search_housing' %}" method="get">
+        <form action="{% url 'housing_search:search_housing' %}" method="get">
             <div class="search-box">
                 <input type="text" name="query" placeholder="请输入小区名称、区域或关键词..." required>
                 <button type="submit">搜索</button>
