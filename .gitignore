@@ -32,6 +32,7 @@ chengdu-venv/
 venv/
 ENV/
 env/
+xiaohongshu_env/
 
 # IDE
 .vscode/
@@ -47,3 +48,37 @@ Thumbs.db
 # Environment
 .env
 .env.local
+
+# OpenClaw workspace files
+.clawhub/
+.openclaw/
+AGENTS.md
+BOOTSTRAP.md
+HEARTBEAT.md
+IDENTITY.md
+SOUL.md
+TOOLS.md
+USER.md
+MEMORY.md
+
+# Scripts and reports
+scripts/
+finance_reports/
+memory/
+
+# Skills
+skills/
+
+# Config files
+feishu_app_config.md
+xhs_deploy_guide.md
+realtime-market.skill
+realtime_market_skill_plan.md
+convert_to_pdf.sh
+docker-compose-xhs.yml
+generate_pdf.py
+
+# Sample files
+*.html
+*.txt
+!README.txt
