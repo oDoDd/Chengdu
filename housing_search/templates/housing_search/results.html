@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>搜索结果 - {{ query }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .results {
+            display: grid;
+            gap: 20px;
+        }
+        .result-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .result-card:hover {
+            transform: translateY(-5px);
+        }
+        .source {
+            display: inline-block;
+            padding: 5px 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .title {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .price {
+            font-size: 24px;
+            color: #e74c3c;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .link {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        .link:hover {
+            text-decoration: underline;
+        }
+        .no-results {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #667eea;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏠 成都房价搜索</h1>
+            <form action="{% url 'search_housing' %}" method="get">
+                <div class="search-box">
+                    <input type="text" name="query" placeholder="请输入小区名称、区域或关键词..." value="{{ query }}" required>
+                    <button type="submit">搜索</button>
+                </div>
+            </form>
+            <a href="{% url 'search_housing' %}" class="back-link">← 返回首页</a>
+        </div>
+
+        {% if results %}
+            <div class="results">
+                {% for item in results %}
+                    <div class="result-card">
+                        <span class="source">{{ item.source }}</span>
+                        <h3 class="title">{{ item.title }}</h3>
+                        <div class="price">{{ item.price }}</div>
+                        {% if item.link %}
+                            <a href="{{ item.link }}" target="_blank" class="link">查看详情 →</a>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-results">
+                <p>未找到与 "{{ query }}" 相关的房源信息</p>
+                <p style="margin-top: 20px;">请尝试其他关键词</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
